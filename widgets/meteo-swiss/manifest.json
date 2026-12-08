@@ -2,7 +2,7 @@
   "name": "meteo-swiss",
   "label": "MétéoSuisse",
   "type": "widget",
-  "version": "0.11.2",
+  "version": "0.11.3",
   "exbVersion": "1.17.0",
   "author": "Cédric",
   "description": "Prévisions MétéoSuisse en 2D : vent, pluie, température et neige.",

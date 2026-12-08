@@ -2,7 +2,7 @@
 
 [Français](TECHNIQUE.md) · [Install in ArcGIS Enterprise](README.en.md)
 
-Build once with Experience Builder 1.17. Widget 0.11.2 uses `projectOperator`, available in Maps SDK 4.32 and 5.0, and the host's React and Jimu components. The same ZIP was tested in both local SDKs on Web Mercator and Swiss LV95 (EPSG:2056) maps. [Experience Builder and ArcGIS Enterprise versions](https://developers.arcgis.com/experience-builder/guide/release-versions/)
+Build once with Experience Builder 1.17. Widget 0.11.3 uses `projectOperator`, available in Maps SDK 4.32 and 5.0, and the host's React and Jimu components. The same ZIP was tested in both local SDKs on Web Mercator and Swiss LV95 (EPSG:2056) maps. [Experience Builder and ArcGIS Enterprise versions](https://developers.arcgis.com/experience-builder/guide/release-versions/)
 
 ## Local development
 

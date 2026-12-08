@@ -8,11 +8,11 @@ Explore wind, precipitation, temperature and snow depth on a 2D map of Switzerla
 
 [Station observations](docs/station-observations.en.jpg) · [Widget settings](docs/widget-settings.en.png) · [Layer colours](docs/layer-colours.en.png)
 
-The same **0.11.2** ZIP was tested locally in Experience Builder Developer Edition **1.17** and **1.20**, the versions used by **ArcGIS Enterprise 11.5 and 12.1**. The widget follows the experience language and supports German, French, Italian, Romansh and English, with French as the fallback.
+The same **0.11.3** ZIP was tested locally in Experience Builder Developer Edition **1.17** and **1.20**, the versions used by **ArcGIS Enterprise 11.5 and 12.1**. The widget follows the experience language and supports German, French, Italian, Romansh and English, with French as the fallback.
 
 ## Install in Enterprise
 
-1. [Download widget 0.11.2 (.zip)](https://github.com/ceddc/meteoswiss-expb-widget/releases/download/v0.11.2/meteo-swiss-widget.zip) for Enterprise 11.5 or 12.1.
+1. [Download widget 0.11.3 (.zip)](https://github.com/ceddc/meteoswiss-expb-widget/releases/download/v0.11.3/meteo-swiss-widget.zip) for Enterprise 11.5 or 12.1.
 2. Extract the ZIP and copy the `meteo-swiss/` folder to an HTTPS web server. Allow anonymous reads, serve JSON as `application/json` and enable CORS for your portal.
 3. As a portal administrator, register the hosted `meteo-swiss/manifest.json` as an **Experience Builder widget** and share the item with your app authors.
 4. Add the widget to an experience and select its **2D Map**. New widgets use the [GitHub Pages forecast feed](https://ceddc.github.io/meteoswiss-expb-widget/) by default. To use your own feed, enter the HTTPS folder containing `ch1.json` and `ch2.json` in the widget settings.

@@ -6,11 +6,11 @@ Explorez le vent, les précipitations, la température et la hauteur de neige su
 
 ![Carte du vent en Suisse et prévisions sur 48 h pour Zurich/Kloten](docs/widget-preview.jpg)
 
-Le même ZIP **0.11.2** a été testé dans les SDK locaux Experience Builder **1.17** et **1.20**, correspondant à **ArcGIS Enterprise 11.5 et 12.1**. Le widget suit la langue de l'expérience et prend en charge le français, l'allemand, l'italien, le romanche et l'anglais, avec le français comme langue de secours.
+Le même ZIP **0.11.3** a été testé dans les SDK locaux Experience Builder **1.17** et **1.20**, correspondant à **ArcGIS Enterprise 11.5 et 12.1**. Le widget suit la langue de l'expérience et prend en charge le français, l'allemand, l'italien, le romanche et l'anglais, avec le français comme langue de secours.
 
 ## Installer dans ArcGIS Enterprise
 
-1. [Téléchargez le widget 0.11.2 (.zip)](https://github.com/ceddc/meteoswiss-expb-widget/releases/download/v0.11.2/meteo-swiss-widget.zip) pour Enterprise 11.5 ou 12.1.
+1. [Téléchargez le widget 0.11.3 (.zip)](https://github.com/ceddc/meteoswiss-expb-widget/releases/download/v0.11.3/meteo-swiss-widget.zip) pour Enterprise 11.5 ou 12.1.
 2. Décompressez l'archive et copiez le dossier `meteo-swiss/` sur un serveur HTTPS. Autorisez la lecture anonyme et les requêtes CORS du portail. Servez les fichiers JSON avec le type `application/json`.
 3. En tant qu'administrateur du portail, enregistrez l'URL de `meteo-swiss/manifest.json` comme **Widget Experience Builder**. Partagez l'élément avec les auteurs d'applications.
 4. Ajoutez le widget à l'expérience et sélectionnez sa **carte 2D**. Le widget utilise par défaut les [prévisions sur GitHub Pages](https://ceddc.github.io/meteoswiss-expb-widget/). Pour utiliser votre propre flux, indiquez l'URL HTTPS du dossier contenant `ch1.json` et `ch2.json`.

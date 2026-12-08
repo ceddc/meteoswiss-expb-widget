@@ -25,6 +25,8 @@ import { WindField } from '../shared/wind-field';
 import { rasterIndices } from '../shared/raster-sampling';
 import { WIND_SPEED_COLORS, windSpeedColors, windSpeedBand, windTravelPixels, windArrowLength, visibleWindArea } from '../shared/wind-style';
 
+const windOutline = 'rgba(15,51,63,0.85)';
+
 interface Options {
   clipToSwitzerland: boolean;
   isActive: () => boolean;
@@ -441,8 +443,10 @@ export class WeatherMap {
         for (let i = start + 1; i <= end; i++) ctx.lineTo(path[i].x, path[i].y);
       }
       const strength = (age + 1) / 6;
-      ctx.strokeStyle = `rgba(255,255,255,${strength * .7})`; ctx.lineWidth = 1.5 + strength * 2.7; ctx.stroke();
-      ctx.globalAlpha = strength; ctx.strokeStyle = this.windColors[band]; ctx.lineWidth = .5 + strength * 2.1; ctx.stroke(); ctx.globalAlpha = 1;
+      ctx.globalAlpha = strength;
+      ctx.strokeStyle = windOutline; ctx.lineWidth = 1 + strength * 2.5; ctx.stroke();
+      ctx.strokeStyle = this.windColors[band]; ctx.lineWidth = .4 + strength * 1.3; ctx.stroke();
+      ctx.globalAlpha = 1;
     }
     if (!arrowsOnly) for (const particle of particles) {
       const path = particle.path;
@@ -451,7 +455,8 @@ export class WeatherMap {
       heads.save(); heads.translate(tip.x, tip.y); heads.rotate(angle);
       const length = 5.5 + Math.min(2.5, particle.speed * .1);
       heads.beginPath(); heads.moveTo(2, 0); heads.lineTo(-length, -length * .55); heads.lineTo(-length * .7, 0); heads.lineTo(-length, length * .55); heads.closePath();
-      heads.strokeStyle = 'rgba(255,255,255,.95)'; heads.lineWidth = 1.5; heads.stroke(); heads.fillStyle = this.windColors[particle.band]; heads.fill(); heads.restore();
+      heads.fillStyle = this.windColors[particle.band]; heads.fill();
+      heads.strokeStyle = windOutline; heads.lineWidth = 1.5; heads.stroke(); heads.restore();
     }
     if (state.windMode !== 'particles' || arrowsOnly) for (let y = 40; y < height; y += 60) for (let x = 40; x < width; x += 60) {
       const wind = sample(x, y); if (!wind || Math.hypot(wind.u, wind.v) < .2) continue;
@@ -459,8 +464,8 @@ export class WeatherMap {
       const speed = Math.hypot(wind.u, wind.v), length = windArrowLength(speed);
       ctx.save(); ctx.translate(x, y); ctx.rotate(Math.atan2(to.y - y, to.x - x));
       ctx.beginPath(); ctx.moveTo(-length / 2, 0); ctx.lineTo(length / 2, 0); ctx.lineTo(length / 2 - 5, -3); ctx.moveTo(length / 2, 0); ctx.lineTo(length / 2 - 5, 3);
-      ctx.strokeStyle = 'rgba(255,255,255,.95)'; ctx.lineWidth = 4; ctx.stroke();
-      ctx.strokeStyle = this.windColors[windSpeedBand(speed)]; ctx.lineWidth = 2; ctx.stroke(); ctx.restore();
+      ctx.strokeStyle = windOutline; ctx.lineWidth = 3.5; ctx.stroke();
+      ctx.strokeStyle = this.windColors[windSpeedBand(speed)]; ctx.lineWidth = 1.5; ctx.stroke(); ctx.restore();
     }
     if (this.options.clipToSwitzerland) { heads.restore(); ctx.restore(); }
   };
