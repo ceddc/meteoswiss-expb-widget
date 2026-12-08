@@ -1,0 +1,16 @@
+{
+  "name": "meteoswiss-expb-widget",
+  "version": "0.11.2",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22.6" },
+  "scripts": {
+    "build:widget": "node scripts/build-widget.mjs",
+    "test:shared": "node --experimental-strip-types --test tests/weather.test.ts",
+    "test:widget": "node scripts/build-widget.mjs --test-only",
+    "test": "npm run test:shared && npm run build:widget && node --test tests/widget.test.mjs",
+    "data:refresh": "node scripts/refresh-data.mjs"
+  },
+  "devDependencies": { "esbuild": "0.25.12" }
+}

@@ -1,0 +1,15 @@
+node_modules
+dist
+.env
+.env.*
+*.local
+.tmp/
+.playwright-cli/
+.agent/
+AGENTS.md
+.venv/
+public/data/*
+!public/data/.gitkeep
+artifacts/
+__pycache__/
+meteoswiss-forecasts.tar.gz

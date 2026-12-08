@@ -1,0 +1,15 @@
+{
+  "name": "meteo-swiss",
+  "label": "MétéoSuisse",
+  "type": "widget",
+  "version": "0.11.2",
+  "exbVersion": "1.17.0",
+  "author": "Cédric",
+  "description": "Prévisions MétéoSuisse en 2D : vent, pluie, température et neige.",
+  "copyright": "Copyright (c) 2026 Cédric Despierre Corporon. Weather data © MeteoSwiss.",
+  "license": "MIT",
+  "properties": {},
+  "dependency": ["jimu-arcgis"],
+  "translatedLocales": ["fr", "de", "it", "rm", "en"],
+  "defaultSize": { "width": 320, "height": 400 }
+}

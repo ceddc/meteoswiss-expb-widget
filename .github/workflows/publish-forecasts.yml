@@ -1,0 +1,111 @@
+name: Publish forecast data
+
+on:
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      run_id:
+        required: true
+        type: string
+
+concurrency:
+  group: publish-forecast-pages
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  stage:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-24.04
+    outputs:
+      run_id: ${{ steps.download.outputs.run_id }}
+    permissions:
+      actions: read
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Download the validated forecast build
+        id: download
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.event.repository.default_branch }}
+          BUILD_RUN: ${{ inputs.run_id }}
+        run: |
+          run_id=$BUILD_RUN
+          if [[ -z "$run_id" ]]; then
+            run_id=$(gh run list --workflow prepare-forecasts.yml --branch "$BRANCH" --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')
+          fi
+          if [[ -z "$run_id" ]]; then
+            echo "Run Prepare forecast data successfully first." >&2
+            exit 1
+          fi
+          gh run download "$run_id" --name meteoswiss-forecasts --dir "$RUNNER_TEMP/build"
+          echo "run_id=$run_id" >> "$GITHUB_OUTPUT"
+          echo "Forecast build: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$run_id" >> "$GITHUB_STEP_SUMMARY"
+      - name: Stage and validate the public data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          url=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .html_url)
+          previous="$RUNNER_TEMP/previous.tar.gz"
+          status=$(curl --silent --show-error --location --retry 3 --output "$previous" --write-out '%{http_code}' "${url%/}/meteoswiss-forecasts.tar.gz")
+          case "$status" in
+            200) prior=("$previous") ;;
+            404) prior=() ;;
+            *) echo "Previous feed returned HTTP $status" >&2; exit 1 ;;
+          esac
+          python3 scripts/stage_forecast_pages.py "$RUNNER_TEMP/build/meteoswiss-forecasts.tar.gz" "$RUNNER_TEMP/site" "${prior[@]}"
+          node scripts/validate-forecast.mjs "$RUNNER_TEMP/site"
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: ${{ runner.temp }}/site
+
+  deploy:
+    needs: stage
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  snapshot:
+    needs: [stage, deploy]
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Update the forecast-data branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUILD_RUN: ${{ needs.stage.outputs.run_id }}
+        run: |
+          gh run download "$BUILD_RUN" --name meteoswiss-forecasts --dir "$RUNNER_TEMP/build"
+          snapshot="$RUNNER_TEMP/snapshot"
+          mkdir "$snapshot"
+          python3 - "$RUNNER_TEMP/build/meteoswiss-forecasts.tar.gz" "$snapshot" <<'PY'
+          import sys
+          from pathlib import Path
+          from scripts.stage_forecast_pages import unpack_forecasts
+          unpack_forecasts(Path(sys.argv[1]), Path(sys.argv[2]))
+          PY
+          cp NOTICE "$snapshot/"
+          ref=refs/heads/forecast-data
+          previous=$(git ls-remote --refs origin "$ref" | cut -f1)
+          export GIT_INDEX_FILE="$RUNNER_TEMP/forecast.index"
+          git read-tree --empty
+          git --work-tree="$snapshot" add --force --all
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          commit=$(git commit-tree "$(git write-tree)" -m "MeteoSwiss forecasts $GITHUB_RUN_ID")
+          git push --force-with-lease="$ref:$previous" origin "$commit:$ref"
