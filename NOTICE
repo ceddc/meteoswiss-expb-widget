@@ -1,0 +1,14 @@
+The MIT license covers the original widget code, processing scripts and documentation.
+
+Weather data and the forecast example: © MeteoSwiss, CC BY 4.0.
+The generator resamples the ICON control forecast and derives precipitation totals.
+https://opendatadocs.meteoswiss.ch/general/terms-of-use
+
+Swiss boundary: © swisstopo, swissBOUNDARIES3D (January 2026), simplified at 60 m.
+https://www.swisstopo.admin.ch/en/landscape-model-swissboundaries3d
+
+Wind and hourly rain colour tables: © MeteoSwiss, BSD 3-Clause.
+See MeteoSwiss-palettes-LICENSE.txt in the widget directory.
+Viridis and Cividis samples: see Matplotlib-palettes-LICENSE.txt in the widget directory.
+
+ArcGIS Experience Builder and the ArcGIS Maps SDK are supplied separately by Esri.
